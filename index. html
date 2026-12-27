@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DisplayCAL em pt-BR — Guia e Recursos Comunitários</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --text: #16181d;
+        --muted: #555c68;
+        --border: #d8dde6;
+        --accent: #1d4ed8;
+        --warn-bg: #fff4d6;
+        --warn-border: #b87900;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+      }
+      header, main, footer {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 1.25rem;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+      nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+      nav a:hover { text-decoration: underline; }
+      .warn {
+        background: var(--warn-bg);
+        border-left: 4px solid var(--warn-border);
+        padding: 0.85rem 1rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      h1, h2 { margin-top: 0; line-height: 1.25; }
+      .grid {
+        display: grid;
+        gap: 0.9rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        background: var(--bg);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .tag {
+        display: inline-block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-left: 0.4rem;
+        font-weight: 400;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>DisplayCAL-py3 · pt-BR</strong>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#relatorios">Relatórios &amp; Métricas</a>
+        <a href="#glossario">Glossário</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="warn" role="note">
+        <strong>Portal comunitário e não oficial.</strong> Não substitui a documentação oficial do
+        ArgyllCMS nem o repositório upstream do DisplayCAL-py3.
+      </div>
+
+      <section id="inicio">
+        <h1>DisplayCAL em pt-BR — Guia e Recursos Comunitários</h1>
+        <p>
+          O ArgyllCMS executa as medições de cor em baixo nível, enquanto o DisplayCAL cuida da
+          interface e da geração de relatórios (como o <code>report.html</code>). A tradução da
+          interface segue o fluxo do <code>pt_br.yaml</code> no upstream, sem fork exclusivo em
+          português.
+        </p>
+      </section>
+
+      <section id="relatorios">
+        <h2>Relatórios &amp; Métricas (leitura rápida do report.html)</h2>
+        <ul>
+          <li>
+            <strong>Por onde começar:</strong> veja o <strong>Delta E médio</strong> para o panorama
+            geral e o <strong>Delta E máximo</strong> para caçar falhas localizadas.
+          </li>
+          <li>
+            <strong>Estados:</strong> <strong>OK</strong> indica aderência à tolerância definida;
+            <strong>Fora do padrão</strong> pede revisão de aquecimento, luz ambiente,
+            posicionamento do instrumento ou perfil.
+          </li>
+          <li>
+            <strong>Cenários comuns:</strong> calibração estável (média e pico baixos), pico
+            isolado (média aceitável com um patch crítico) e desvio geral (revisar fluxo/ambiente).
+          </li>
+        </ul>
+      </section>
+
+      <section id="glossario">
+        <h2>Glossário base</h2>
+        <div class="grid">
+          <details open>
+            <summary>Delta E médio <span class="tag">(relatórios)</span></summary>
+            <p>Média dos desvios em todos os patches avaliados; resume o geral, mas pode esconder picos.</p>
+          </details>
+          <details open>
+            <summary>Delta E máximo <span class="tag">(relatórios)</span></summary>
+            <p>Pior desvio em um único patch; aponta onde a cor descola de verdade.</p>
+          </details>
+          <details>
+            <summary>OK <span class="tag">(relatórios)</span></summary>
+            <p>Leitura dentro da tolerância definida para o critério escolhido.</p>
+          </details>
+          <details>
+            <summary>Fora do padrão <span class="tag">(relatórios)</span></summary>
+            <p>Acima do limite aceitável; pede revisão de calibração, luz ambiente, ângulo ou hardware.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Última revisão editorial: 2026-12-27 · Terminologia alinhada ao <code>pt_br.yaml</code>.
+    </footer>
+  </body>
+</html>
