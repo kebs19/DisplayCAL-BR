@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title id="int1x">DisplayCAL — README, calibração e termos de cor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <meta name="generator" content="GrapesJS Studio">
+  <meta name="description" content="Guia comunitário em português brasileiro para começar com o DisplayCAL: instalação, primeira calibração, termos de cor e solução de problemas.">
+  <meta name="referrer" content="no-referrer">
+  <style>
+    :root {
+      --gjs-t-color-primary: #125e57;
+      --gjs-t-color-secondary: #183d3b;
+      --gjs-t-color-accent: #bce7c4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    *, ::before, ::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: #dce4dc;
+    }
+
+    body {
+      margin: 0;
+      background-color: #e9eee7;
+      color: #293e3b;
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p, dl, dd, ol {
+      margin: 0;
+    }
+
+    ol {
+      list-style: none;
+      padding: 0;
+    }
+
+    a {
+      color: var(--gjs-t-color-primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    code {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.9em;
+    }
+
+    /* Tabela principal fixa de 1024px */
+    .page-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 0;
+    }
+
+    table.layout-1024 {
+      width: 1024px;
+      min-width: 1024px;
+      max-width: 1024px;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin: 0 auto;
+      background-color: #f7f8f4;
+      box-shadow: 0 12px 32px rgba(24, 61, 59, 0.12);
+    }
+
+    table.layout-1024 > tbody > tr > td {
+      width: 1024px;
+      padding: 0;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .pular-para-o-contedo {
+      position: fixed;
+      left: 1.25rem;
+      top: 1rem;
+      z-index: 50;
+      transform: translateY(-6rem);
+      border-radius: 0.5rem;
+      background-color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      color: var(--gjs-t-color-primary);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .pular-para-o-contedo:focus {
+      transform: translateY(0);
+    }
+
+    /* Cabeçalho */
+    .cabealho {
+      border-bottom: 1px solid #dce4dc;
+      background-color: #f7f8f4;
+    }
+
+    .contedo-do-cabealho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1rem 2rem;
+    }
+
+    .navegao-principal {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .link-site-oficial {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd8cd;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .link-site-oficial:hover {
+      border-color: var(--gjs-t-color-primary);
+      background-color: #eaf0e8;
+      text-decoration: none;
+    }
+
+    .aviso-de-nova-aba,
+    .aviso-nova-aba {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Tabela inicial (Hero 1024px) */
+    .hero-table {
+      width: 1024px;
+      table-layout: fixed;
+      border-collapse: collapse;
+      background-color: #183d3b;
+      color: #f7f8f4;
+    }
+
+    .hero-col-texto {
+      width: 560px;
+      padding: 36px 24px 36px 48px;
+      vertical-align: middle;
+    }
+
+    .hero-col-img {
+      width: 464px;
+      padding: 28px 40px 28px 12px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #43645d;
+      background-color: #1f4a47;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge img {
+      width: 28px;
+      height: 18px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .hero-app-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: block;
+      margin-bottom: 6px;
+      object-fit: cover;
+    }
+
+    .hero-h1 {
+      margin: 0 0 18px 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: #f7f8f4;
+    }
+
+    .hero-h1 span {
+      color: #bce7c4;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #e6efe5;
+    }
+
+    .hero-desc {
+      margin: 0 0 14px 0;
+      max-width: 460px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #c7d8cf;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px 0;
+      font-size: 12px;
+      color: #a9bdb3;
+      white-space: nowrap;
+    }
+
+    .hero-note-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 1px solid #a9bdb3;
+      font-size: 10px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 6px;
+      background-color: #bce7c4;
+      color: #183d3b;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-btn:hover {
+      background-color: #d7f0d8;
+      text-decoration: none;
+    }
+
+    .hero-link {
+      font-size: 14px;
+      color: #dce8e0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 412px;
+      height: auto;
+      display: inline-block;
+      object-fit: contain;
+    }
+
+    .hero-bar-td {
+      width: 1024px;
+      padding: 14px 24px;
+      background-color: #e6ebe4;
+      border-top: 1px solid #cfd8ce;
+      border-bottom: 1px solid #cfd8ce;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: #5b6d63;
+      text-align: center;
+    }
+
+    /* Corpo principal em tabela interna de 1024px */
+    table.corpo-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+
+    td.col-indice {
+      width: 240px;
+      padding: 2.5rem 0 2.5rem 2rem;
+      vertical-align: top;
+      border-right: 1px solid #e3ebe2;
+    }
+
+    td.col-conteudo {
+      width: 784px;
+      padding: 2.5rem 2rem;
+      vertical-align: top;
+    }
+
+    .links-do-ndice {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-right: 1.25rem;
+    }
+
+    .links-do-ndice a {
+      border-radius: 0.375rem;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.875rem;
+      color: #293e3b;
+    }
+
+    .links-do-ndice a:hover {
+      background-color: #eaf0e6;
+      text-decoration: none;
+    }
+
+    .link-viso-geral {
+      border: 1px solid #d8e3d7;
+      background-color: #eaf0e6;
+      font-weight: 600;
+    }
+
+    .nome-da-seo {
+      margin-left: 0.5rem;
+    }
+
+    .sees-da-documentao {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    section {
+      scroll-margin-top: 1.5rem;
+    }
+
+    .gjs-t-border {
+      border: 1px solid #dce4dc;
+      border-radius: 12px;
+    }
+
+    .arquivo-readme {
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .cabealho-readme {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      border-bottom: 1px solid #dce4dc;
+      background-color: #f0f3ed;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .ttulo-readme {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .contedo-readme {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+    }
+
+    .ttulo-da-viso-geral,
+    .ttulo-referncias {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .descrio-da-viso-geral,
+    .pblico-e-objetivo,
+    .introduo-instalao,
+    .introduo-calibrao,
+    .introduo-ao-glossrio,
+    .introduo-a-problemas {
+      color: #596d62;
+    }
+
+    .destaque-argyllcms,
+    .destaque-da-dica,
+    .destaque-do-aviso {
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .nota-sobre-gerenciamento-de-cores {
+      border-radius: 0.5rem;
+      border: 1px solid #d7e5d3;
+      background-color: #f0f6ed;
+      padding: 1rem;
+      font-size: 0.875rem;
+      color: #42634b;
+    }
+
+    .nmero-da-seo {
+      margin-bottom: 0.5rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--gjs-t-color-primary);
+    }
+
+    .gjs-t-h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .requisitos-essenciais {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .requisito-software,
+    .requisito-instrumento {
+      background-color: #ffffff;
+      padding: 1.15rem;
+    }
+
+    .ttulo-requisito {
+      font-weight: 600;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .texto-requisito {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+      color: #63756a;
+    }
+
+    .passos-de-instalao {
+      margin-top: 1.25rem;
+    }
+
+    .passos-de-instalao > li {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid #e0e6dc;
+    }
+
+    .nmero-do-passo {
+      display: inline-flex;
+      height: 2rem;
+      width: 2rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background-color: var(--gjs-t-color-primary);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .instruo-de-instalao {
+      font-size: 0.875rem;
+      color: #596d62;
+    }
+
+    .ttulo-do-passo {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .roteiro-de-calibrao {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .roteiro-de-calibrao > li {
+      display: flex;
+      gap: 1rem;
+      background-color: #ffffff;
+      padding: 1.25rem;
+    }
+
+    .roteiro-de-calibrao > li.passo-aplicar-e-verificar-perfil {
+      border-color: #c5d9c2;
+      background-color: #edf4e9;
+    }
+
+    .descrio-do-passo {
+      margin-top: 0.4rem;
+      font-size: 0.875rem;
+      color: #596d62;
+    }
+
+    .aviso-de-calibrao-sem-instrumento {
+      margin-top: 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #e5dcc4;
+      background-color: #f8f3e7;
+      padding: 1rem;
+      font-size: 0.875rem;
+      color: #795e2d;
+    }
+
+    .cabealho-do-glossrio {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .quantidade-de-termos {
+      border-radius: 9999px;
+      border: 1px solid #dce4dc;
+      padding: 0.25rem 0.75rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      color: #63756a;
+      white-space: nowrap;
+    }
+
+    .lista-de-definies {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .lista-de-definies > div {
+      background-color: #ffffff;
+      padding: 1.15rem;
+    }
+
+    .nome-do-termo {
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .definio-do-termo {
+      margin-top: 0.45rem;
+      font-size: 0.875rem;
+      color: #596d62;
+    }
+
+    .perguntas-de-diagnstico {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .perguntas-de-diagnstico > details {
+      background-color: #ffffff;
+      padding: 1.15rem;
+    }
+
+    .perguntas-de-diagnstico > details[open] {
+      background-color: #f0f4ec;
+    }
+
+    .perguntas-de-diagnstico summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .perguntas-de-diagnstico p {
+      margin-top: 0.65rem;
+      font-size: 0.875rem;
+      color: #596d62;
+    }
+
+    .referncias-oficiais {
+      background-color: #edf2e9;
+      padding: 1.5rem;
+    }
+
+    .etiqueta-referncias {
+      margin-bottom: 0.5rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #60765f;
+    }
+
+    .descrio-referncias {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: #596d62;
+    }
+
+    .lista-de-referncias {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .lista-de-referncias a {
+      border-radius: 0.5rem;
+      border: 1px solid #d5dfd0;
+      background-color: #f7f9f3;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .lista-de-referncias a:hover {
+      border-color: var(--gjs-t-color-primary);
+      background-color: #ffffff;
+      text-decoration: none;
+    }
+
+    .rodap-do-guia {
+      border-top: 1px solid #dce4dc;
+      background-color: #f7f8f4;
+    }
+
+    .contedo-do-rodap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .marca-no-rodap {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--gjs-t-color-secondary);
+    }
+
+    .tipo-de-publicao,
+    .nota-de-independncia {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: #6b7c70;
+    }
+
+    .nota-de-independncia {
+      margin-top: 0.5rem;
+      max-width: 680px;
+    }
+
+    .link-voltar-ao-incio {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo" class="pular-para-o-contedo">Pular para o conteúdo</a>
+
+  <div class="page-table-wrap">
+    <table class="layout-1024" role="presentation">
+      <tbody>
+        <!-- LINHA 1: CABEÇALHO -->
+        <tr>
+          <td>
+            <header class="cabealho">
+              <div id="i6r6b" class="contedo-do-cabealho">
+                <img src="displaycal.png" alt="DisplayCAL" id="i0fu5i-2" width="36" height="36">
+                <nav aria-label="Navegação principal" class="navegao-principal">
+                  <a href="#inicio" class="link-incio">Início</a>
+                  <a href="#instalacao" class="link-instalao" id="izei5">Instalação</a>
+                  <a href="#calibracao" class="link-calibrao">Calibração</a>
+                  <a href="#termos" class="link-termos">Termos</a>
+                </nav>
+                <a href="https://github.com/eoyilmaz/displaycal-py3" target="_blank" rel="noopener noreferrer" id="izl4e" class="link-site-oficial">
+                  Site oficial <span class="aviso-de-nova-aba">(abre em nova aba)</span>
+                </a>
+              </div>
+            </header>
+          </td>
+        </tr>
+
+        <!-- LINHA 2: APRESENTAÇÃO (1024px FIXA) -->
+        <tr id="inicio">
+          <td style="padding:0;">
+            <table class="hero-table" role="presentation">
+              <tbody>
+                <tr>
+                  <td class="hero-col-texto">
+                    <div class="hero-badge" aria-label="Brasil">
+                      <img src="img/bandeira-brasil.png" alt="Bandeira do Brasil">
+                    </div>
+                    <img src="displaycal.png" alt="Ícone do DisplayCAL" class="hero-app-icon">
+                    <h1 id="titulo-principal" class="hero-h1">DisplayCAL<span>.</span></h1>
+                    <p class="hero-sub">
+                      Menos adivinhação.<br>
+                      Mais confiança nas cores.<br>
+                      Zero custo.
+                    </p>
+                    <p class="hero-desc">
+                      O DisplayCAL é uma interface open source de calibração e criação de perfis cores para displays baseada no ArgyllCMS.
+                    </p>
+                    <p class="hero-note">
+                      <span class="hero-note-ico" aria-hidden="true">i</span>
+                      <span>Depende da utilização de um colorímetro, calibrador ou espectrofotômetro de cores para monitor.</span>
+                    </p>
+                    <div class="hero-actions">
+                      <a href="#calibracao" class="hero-btn">Ver passo a passo &rarr;</a>
+                      <a href="#termos" class="hero-link">Entender os termos</a>
+                    </div>
+                  </td>
+                  <td class="hero-col-img">
+                    <img src="Gemini_Generated_Image_616ef627de97b770.png" alt="Kit de calibração de cores para monitor" class="hero-art">
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+
+        <!-- LINHA 3: BARRA DE CONTEXTO -->
+        <tr>
+          <td class="hero-bar-td">
+            Conteúdo totalmente desvinculado de fabricantes de dispositivos calibradores. Este site é feito por usuários de calibradores para outros usuários falantes de português.
+          </td>
+        </tr>
+
+        <!-- LINHA 4: CORPO (ÍNDICE + SEÇÕES) -->
+        <tr>
+          <td id="conteudo">
+            <table class="corpo-table" role="presentation">
+              <tbody>
+                <tr>
+                  <td class="col-indice">
+                    <aside id="ita8cu">
+                      <nav aria-label="Índice do guia" class="links-do-ndice">
+                        <a href="#readme" class="link-viso-geral">00 <span class="nome-da-seo">Visão geral</span></a>
+                        <a href="#instalacao">01 <span class="nome-da-seo">Instalação</span></a>
+                        <a href="#calibracao" id="iws0vl">02 <span class="nome-da-seo">Primeira calibração</span></a>
+                        <a href="#termos">03 <span class="nome-da-seo">Termos de cor</span></a>
+                        <a href="#problemas">04 <span class="nome-da-seo">Se algo não funcionar</span></a>
+                      </nav>
+                    </aside>
+                  </td>
+                  <td class="col-conteudo">
+                    <div class="sees-da-documentao" id="ic4ps">
+                      <section id="readme" aria-labelledby="titulo-readme">
+                        <div class="gjs-t-border arquivo-readme">
+                          <div id="iq6wcg" class="cabealho-readme">
+                            <h2 id="titulo-readme" class="ttulo-readme">README.md / Comece aqui</h2>
+                          </div>
+                          <div class="contedo-readme">
+                            <h3 class="ttulo-da-viso-geral">Um ponto de partida para cores mais consistentes.</h3>
+                            <p class="descrio-da-viso-geral">O DisplayCAL ajuda a medir como seu monitor reproduz cores, ajustar sua resposta e criar um perfil que descreve esse comportamento. O trabalho de medição e processamento é feito pelas ferramentas do <strong class="destaque-argyllcms">ArgyllCMS</strong>.</p>
+                            <p id="ik2uav" class="pblico-e-objetivo">Este guia é para quem trabalha com fotografia, design, vídeo ou quer entender as cores da própria tela. Comece pela instalação, siga o roteiro da primeira calibração e consulte o glossário quando encontrar uma opção desconhecida. Se algo der errado, veja as verificações no final da página. As instruções são um ponto de partida e não substituem a documentação oficial nem as recomendações do seu fluxo de trabalho.</p>
+                            <div class="nota-sobre-gerenciamento-de-cores">
+                              <p><strong class="destaque-da-dica">Perfil criado não significa cor gerenciada em todo lugar.</strong> O sistema, o carregamento da calibração e o suporte a gerenciamento de cores de cada aplicativo também importam.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+
+                      <section id="instalacao" aria-labelledby="titulo-instalacao">
+                        <p class="nmero-da-seo">01 / PREPARAR</p>
+                        <h2 id="titulo-instalacao" class="gjs-t-h2">Antes da primeira medição</h2>
+                        <p class="introduo-instalao">Separe o software, o instrumento e alguns minutos para preparar o ambiente. Confira a compatibilidade na documentação oficial antes de instalar.</p>
+                        <div class="requisitos-essenciais">
+                          <div class="gjs-t-border requisito-software" id="ihiur4">
+                            <h3 class="ttulo-requisito">DisplayCAL + ArgyllCMS</h3>
+                            <p class="texto-requisito">A interface e as ferramentas de medição usadas por ela.</p>
+                          </div>
+                          <div class="gjs-t-border requisito-instrumento" id="iqbftk">
+                            <h3 class="ttulo-requisito">Instrumento compatível</h3>
+                            <p class="texto-requisito">Colorímetro ou espectrofotômetro suportado pelo ArgyllCMS.</p>
+                          </div>
+                        </div>
+                        <ol class="passos-de-instalao">
+                          <li id="i5exer">
+                            <span class="nmero-do-passo">01.</span>
+                            <p id="ijel5e" class="instruo-de-instalao"><strong id="izpcpl" class="ttulo-do-passo">Obtenha os programas em fontes oficiais.</strong> Acesse o <a href="https://displaycal.net/">site do DisplayCAL</a> e o <a href="https://www.argyllcms.com/">site do ArgyllCMS</a>. Confira os requisitos e escolha os arquivos e as instruções adequados ao seu sistema operacional. A disponibilidade e a compatibilidade podem variar; evite instaladores de fontes desconhecidas.</p>
+                          </li>
+                          <li>
+                            <span class="nmero-do-passo">02.</span>
+                            <p class="instruo-de-instalao"><strong class="ttulo-do-passo">Instale ou extraia os componentes conforme a documentação.</strong> Ao abrir o DisplayCAL, indique a pasta dos executáveis do ArgyllCMS quando solicitado.</p>
+                          </li>
+                          <li id="ifmzi2">
+                            <span class="nmero-do-passo">03.</span>
+                            <p id="ir4l32" class="instruo-de-instalao"><strong class="ttulo-do-passo">Permita o acesso ao instrumento.</strong> Instale ou autorize drivers e permissões quando necessário, seguindo as orientações para seu instrumento e sistema.</p>
+                          </li>
+                        </ol>
+                      </section>
+
+                      <section id="calibracao" aria-labelledby="titulo-calibracao">
+                        <p class="nmero-da-seo" id="i8wz58">02 / MEDIR E AJUSTAR</p>
+                        <h2 id="titulo-calibracao" class="gjs-t-h2">Sua primeira calibração</h2>
+                        <p class="introduo-calibrao">Um roteiro básico, do preparo à verificação. Os nomes das opções podem variar conforme a versão e o idioma da interface.</p>
+                        <ol class="roteiro-de-calibrao" id="izwdcg">
+                          <li class="gjs-t-border">
+                            <span class="nmero-do-passo">1</span>
+                            <div>
+                              <h3 class="ttulo-do-passo">Deixe o monitor estabilizar</h3>
+                              <p class="descrio-do-passo" id="i7yim2">Como recomendação geral, <u>ligue a tela cerca de 30 minutos antes de medir</u>. Alguns monitores precisam de mais tempo. Mantenha a luz ambiente estável e evite luz direta na tela.</p>
+                            </div>
+                          </li>
+                          <li class="gjs-t-border" id="i533xo">
+                            <span class="nmero-do-passo">2</span>
+                            <div>
+                              <h3 class="ttulo-do-passo" id="ia860r">Desative o que muda a imagem sozinho</h3>
+                              <p id="iqahad" class="descrio-do-passo">Desligue brilho automático, contraste dinâmico, modo eco e filtros de luz noturna. Para um fluxo SDR, desative também o HDR do sistema e da tela antes de medir; um fluxo HDR exige preparação específica. Escolha o modo de imagem que você pretende usar e mantenha os mesmos ajustes durante a medição e o uso do perfil.</p>
+                            </div>
+                          </li>
+                          <li class="gjs-t-border">
+                            <span class="nmero-do-passo">3</span>
+                            <div>
+                              <h3 class="ttulo-do-passo">Conecte e posicione o sensor</h3>
+                              <p class="descrio-do-passo">Conecte o instrumento e siga as orientações do fabricante para posicioná-lo na área de medição. No DisplayCAL, selecione o display correto, o instrumento e, quando aplicável, uma correção apropriada ao sensor e à tecnologia da tela.</p>
+                            </div>
+                          </li>
+                          <li class="gjs-t-border">
+                            <span class="nmero-do-passo">4</span>
+                            <div>
+                              <h3 class="ttulo-do-passo">Defina um alvo para o seu uso</h3>
+                              <p class="descrio-do-passo">Escolha ponto branco, luminância e curva tonal de acordo com o ambiente e o fluxo de trabalho. Edição para impressão, conteúdo para web e vídeo podem exigir escolhas diferentes. Não existe uma configuração ideal para todo mundo.</p>
+                            </div>
+                          </li>
+                          <li class="gjs-t-border">
+                            <span class="nmero-do-passo">5</span>
+                            <div>
+                              <h3 class="ttulo-do-passo">Meça e siga os ajustes sugeridos</h3>
+                              <p class="descrio-do-passo">Inicie a calibração e criação de perfil. Se o monitor oferecer controles de brilho e ganhos RGB, siga as instruções de ajuste interativo. Depois, deixe a sequência de medições terminar sem mover o sensor ou alterar o ambiente.</p>
+                            </div>
+                          </li>
+                          <li class="gjs-t-border passo-aplicar-e-verificar-perfil">
+                            <span class="nmero-do-passo">6</span>
+                            <div>
+                              <h3 class="ttulo-do-passo">Gere o perfil, aplique e verifique</h3>
+                              <p class="descrio-do-passo">Salve o perfil ICC com um nome identificável e instale-o para o display correto. Confira o carregamento da calibração, quando aplicável, e use a verificação do DisplayCAL para avaliar os resultados. Mantenha os ajustes do monitor usados na medição.</p>
+                            </div>
+                          </li>
+                        </ol>
+                        <div class="aviso-de-calibrao-sem-instrumento">
+                          <p id="itxqxj"><b id="izncbc" class="destaque-do-aviso">Sem instrumento, o ajuste não fica correto.</b> Comparações visuais não podem ajudar em ajustes sutis de cores e nem substituem a medição para uma calibração de monitor e um perfil de cores confiáveis.</p>
+                        </div>
+                      </section>
+
+                      <section id="termos" aria-labelledby="titulo-termos">
+                        <div class="cabealho-do-glossrio">
+                          <div>
+                            <p class="nmero-da-seo">03 / CONSULTAR</p>
+                            <h2 id="titulo-termos" class="gjs-t-h2">O vocabulário das cores</h2>
+                          </div>
+                          <span class="quantidade-de-termos">13 termos essenciais</span>
+                        </div>
+                        <p id="ic2onj" class="introduo-ao-glossrio">As palavras que aparecem na interface, explicadas sem complicar. Calibração ajusta o monitor; caracterização mede a resposta física; a criação de perfil gera o arquivo ICC para aplicativos com gerenciamento de cores[cite: 8].</p>
+                        <dl class="lista-de-definies">
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Calibração</dt><dd class="definio-do-termo">Ajuste do monitor e das curvas 1D LUT / tabela gama da placa de vídeo (VCGT) para aproximá-lo de um alvo[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Caracterização</dt><dd class="definio-do-termo">Medição de como o monitor ou dispositivo de vídeo realmente reproduz as cores, descrevendo sua resposta física em um perfil[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Criação de perfil</dt><dd class="definio-do-termo">Etapa que gera o arquivo de perfil ICC a partir das medições de caracterização[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Perfil ICC</dt><dd class="definio-do-termo">Arquivo (<code>.icc</code> ou <code>.icm</code>) que descreve as características de cor de um dispositivo para aplicativos com gerenciamento de cores[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">ArgyllCMS</dt><dd class="definio-do-termo">Conjunto de ferramentas de gerenciamento de cores que realiza as medições, a calibração e a criação de perfis usadas pelo DisplayCAL[cite: 8, 10].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Colorímetro</dt><dd class="definio-do-termo">Instrumento de medição com filtros triestímulo; arquivos de correção como <code>.ccmx</code> ajudam na precisão conforme o painel[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Espectrofotômetro</dt><dd class="definio-do-termo">Instrumento que mede a distribuição espectral da luz em telas ou mídias (pode acompanhar correções como <code>.ccss</code>)[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo" id="i63m0q">Ponto de branco</dt><dd class="definio-do-termo">Referência de cor branca do monitor, indicada por coordenadas xy ou padrões como D65 e D50[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">O gama</dt><dd class="definio-do-termo">Relação ou curva de resposta tonal entre entrada e luminância (ex.: gama 2,2); curvas como sRGB não seguem uma potência simples[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Luminância</dt><dd class="definio-do-termo">Medida da luz emitida em uma direção, normalmente em cd/m², escolhida conforme a iluminação e as condições de visualização[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">Gama de cores</dt><dd class="definio-do-termo">Conjunto de cores que um monitor ou espaço de cor (como sRGB, Adobe RGB, P3 ou Rec. 2020) consegue reproduzir[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo">LUT / 3D LUT</dt><dd class="definio-do-termo">Tabela de consulta que transforma valores de cor; curvas 1D atuam na calibração e 3D LUTs mapeiam relações entre canais[cite: 8].</dd></div>
+                          <div class="gjs-t-border"><dt class="nome-do-termo" id="itpcif">Delta E (ΔE)</dt><dd class="definio-do-termo">Medida de diferença entre duas cores nos relatórios de verificação; valores menores indicam maior proximidade ao alvo[cite: 8].</dd></div>
+                        </dl>
+                      </section>
+
+                      <section id="problemas" aria-labelledby="titulo-problemas">
+                        <p class="nmero-da-seo">04 / RESOLVER</p>
+                        <h2 id="titulo-problemas" class="gjs-t-h2">Se algo não funcionar</h2>
+                        <p class="introduo-a-problemas">Comece pelas verificações simples. Abra uma situação para ver o que conferir.</p>
+                        <div class="perguntas-de-diagnstico">
+                          <details open class="gjs-t-border" id="iiw3cw">
+                            <summary>O DisplayCAL não encontra o ArgyllCMS</summary>
+                            <p id="igbj3z">Confira se o pacote foi instalado ou extraído e indique a pasta que contém os executáveis, não apenas a pasta do arquivo baixado. Verifique também permissões de execução e possíveis bloqueios do sistema. Consulte as instruções oficiais para sua plataforma.</p>
+                          </details>
+                          <details class="gjs-t-border">
+                            <summary>O sensor não é detectado</summary>
+                            <p>Reconecte o instrumento, teste outra porta USB e feche outros programas que possam estar usando-o. Confirme o suporte ao modelo no ArgyllCMS e confira drivers e permissões. Evite trocar drivers sem seguir as orientações específicas do seu sistema.</p>
+                          </details>
+                          <details class="gjs-t-border">
+                            <summary>Instalei o perfil, mas as cores não parecem mudar</summary>
+                            <p>Confirme a associação do perfil ao monitor correto e o carregamento das curvas de calibração, quando houver. Teste um aplicativo com gerenciamento de cores e reinicie-o se necessário. Evite carregadores de calibração concorrentes. Um perfil não precisa causar uma mudança visual dramática para estar funcionando.</p>
+                          </details>
+                          <details class="gjs-t-border">
+                            <summary>Os resultados variam entre medições</summary>
+                            <p>Compare o tempo de aquecimento, a luz ambiente, o posicionamento do sensor e os ajustes do monitor. Verifique se modos automáticos foram reativados e mantenha a mesma correção do instrumento. A estabilidade da tela e os limites do sensor também influenciam a repetibilidade.</p>
+                          </details>
+                        </div>
+                      </section>
+
+                      <section aria-labelledby="titulo-referencias" class="gjs-t-border referncias-oficiais">
+                        <p class="etiqueta-referncias">Continue por aqui</p>
+                        <h2 id="titulo-referencias" class="ttulo-referncias">A documentação é sua melhor referência.</h2>
+                        <p class="descrio-referncias">Confira detalhes, compatibilidade e opções avançadas diretamente nas fontes. Os links abaixo abrem em uma nova aba.</p>
+                        <div class="lista-de-referncias">
+                          <a href="https://displaycal.net/" target="_blank" rel="noopener noreferrer">DisplayCAL · site e downloads <span class="aviso-nova-aba">Abre em nova aba</span></a>
+                          <a href="https://hub.displaycal.net/wiki/" target="_blank" rel="noopener noreferrer">DisplayCAL Wiki · guias e conceitos <span class="aviso-nova-aba">Abre em nova aba</span></a>
+                          <a href="https://www.argyllcms.com/doc/dispcal.html" target="_blank" rel="noopener noreferrer">ArgyllCMS · documentação do dispcal <span class="aviso-nova-aba">Abre em nova aba</span></a>
+                        </div>
+                      </section>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+
+        <!-- LINHA 5: RODAPÉ -->
+        <tr>
+          <td>
+            <footer class="rodap-do-guia">
+              <div class="contedo-do-rodap">
+                <div>
+                  <p class="marca-no-rodap">DisplayCAL <span class="tipo-de-publicao">/ guia comunitário</span></p>
+                  <p class="nota-de-independncia">Material independente, sem afiliação oficial ao DisplayCAL ou ao ArgyllCMS. Este guia não substitui a documentação oficial. Consulte as fontes para instruções específicas do seu sistema e instrumento.</p>
+                </div>
+                <a href="#inicio" class="link-voltar-ao-incio">Voltar ao início</a>
+              </div>
+            </footer>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
