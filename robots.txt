@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://kebs19.github.io/DisplayCAL-BR/sitemap.xml

@@ -1,0 +1,13 @@
+{
+    "version": "https://jsonfeed.org/version/1",
+    "title": "DisplayCAL",
+    "description": "",
+    "home_page_url": "https://kebs19.github.io/DisplayCAL-BR",
+    "feed_url": "https://kebs19.github.io/DisplayCAL-BR/feed.json",
+    "user_comment": "",
+    "author": {
+        "name": "Cleber"
+    },
+    "items": [
+    ]
+}
