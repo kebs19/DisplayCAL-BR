@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DisplayCAL-py3 em pt-BR — Guia, Amostras e Relatórios</title>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --ink: #111318;
+      --muted: #4b5262;
+      --line: #dce1ec;
+      --line-strong: #c2cadb;
+      --accent: #0f5c8c;
+      --notice-bg: #fff4cc;
+      --notice-line: #d97706;
+      --notice-ink: #5c3a00;
+      --chip-bg: #eef1f6;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .brand-dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: block;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    /* Índice de botões */
+    .index-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .index-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .index-buttons {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .index-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .index-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .notice {
+      background: var(--notice-bg);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      border-left: 5px solid var(--notice-line);
+      color: var(--notice-ink);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+    }
+
+    /* Fundos em cartas de referência com contraste preservado */
+    .checker-backdrop {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .checker-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(90deg, #735244 25%, #c29682 25% 50%, #627a9d 50% 75%, #576c43 75%),
+        linear-gradient(90deg, #8580b1 25%, #67bdaa 25% 50%, #d67e2c 50% 75%, #505ba6 75%);
+      background-size: 100% 50%;
+      background-position: 0 0, 0 100%;
+      background-repeat: no-repeat;
+    }
+
+    .checker-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.9));
+    }
+
+    .checker-backdrop > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      max-width: 24ch;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--ink);
+      max-width: 68ch;
+      margin-bottom: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.68rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      scroll-margin-top: 5.5rem;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Layout de imagens explicativas */
+    .feature-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      margin-top: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .feature-block {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-img-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #000;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .feature-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(15, 92, 140, 0.1);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.55rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .callout-tip {
+      margin-top: 1.15rem;
+      background: var(--chip-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.15rem;
+      font-size: 0.94rem;
+    }
+
+    .gray-band {
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .gray-band::before {
+      opacity: 0.28;
+      background-image: linear-gradient(90deg, #16181d 0%, #4b5563 25%, #8c93a0 50%, #cfd4dc 75%, #f8fafc 100%);
+      background-size: 100% 100%;
+    }
+
+    .amostra-group-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1.5rem 0 0.85rem;
+    }
+
+    .amostra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 1rem;
+    }
+
+    .amostra {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .amostra:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .amostra-chip {
+      height: 92px;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(17, 19, 24, 0.14);
+    }
+
+    .amostra-body {
+      padding: 0.65rem 0.35rem 0.25rem;
+    }
+
+    .amostra-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .amostra-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .amostra-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .amostra-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(17, 19, 24, 0.16);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--ink);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      background: var(--bg);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    ol {
+      margin: 0.75rem 0 1rem 1.35rem;
+    }
+
+    li { margin-bottom: 0.4rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.9rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    code {
+      background: var(--chip-bg);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio">
+        <span class="brand-dots" aria-hidden="true">
+          <i style="background:#e11d48"></i>
+          <i style="background:#16a34a"></i>
+          <i style="background:#2563eb"></i>
+          <i style="background:#eab308"></i>
+        </span>
+        DisplayCAL-py3 · pt-BR
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#posicionamento">Calibrador</a>
+        <a href="#instrumentos">Instrumentos</a>
+        <a href="#amostras">Amostras</a>
+        <a href="#relatorios">Relatórios</a>
+        <a href="#comparativo">Versão 2027</a>
+        <a href="#glossario">Glossário</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="index-bar" role="navigation" aria-label="Índice rápido">
+      <span class="index-label">Índice de seções</span>
+      <div class="index-buttons">
+        <a class="index-btn" href="#inicio">1. Início</a>
+        <a class="index-btn" href="#posicionamento">2. Calibrador na tela</a>
+        <a class="index-btn" href="#instrumentos">3. Instrumentos suportados</a>
+        <a class="index-btn" href="#amostras">4. Amostras e cinzas</a>
+        <a class="index-btn" href="#relatorios">5. Relatórios</a>
+        <a class="index-btn" href="#comparativo">6. Versão 2027</a>
+        <a class="index-btn" href="#glossario">7. Glossário de Termos Oficiais</a>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Portal comunitário e não oficial.</strong> Não substitui a documentação oficial do ArgyllCMS nem o repositório upstream do DisplayCAL-py3 (<code>pt_br.yaml</code> / PR #1260).
+    </div>
+
+    <section class="hero checker-backdrop" id="inicio">
+      <span class="eyebrow">Galeria de referência · Sem assinatura</span>
+      <h1>DisplayCAL-py3 (2027) em pt-BR — cores, relatórios e contexto</h1>
+      <p class="lead">
+        O <strong>ArgyllCMS</strong> executa as medições de cor em baixo nível, enquanto o <strong>DisplayCAL-py3</strong> cuida da interface e da geração do <code>report.html</code>. A tradução da interface segue no upstream via <code>pt_br.yaml</code> (sem fork exclusivo), e este portal reúne amostras de calibração, cartões de cinza e leitura de métricas.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#posicionamento">Como posicionar o calibrador</a>
+        <a class="btn" href="#amostras">Explorar amostras</a>
+        <a class="btn" href="#glossario">Glossário</a>
+      </div>
+    </section>
+
+    <section class="panel" id="posicionamento">
+      <div class="panel-head">
+        <h2>Como colocar o calibrador na tela</h2>
+        <span class="meta-note">Contato plano, sem luz lateral e sem mexer durante a leitura</span>
+      </div>
+
+      <div class="feature-block">
+        <div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">Passo 1</span>
+              <h3>Prepare o sensor e o difusor</h3>
+              <p>Confira a tampa/difusor para medição de tela (não deixe na posição de luz ambiente) e use o contrapeso ou abertura do sensor para apoiar no painel.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Passo 2</span>
+              <h3>Incline e encoste no centro</h3>
+              <p>Incline levemente o monitor para trás para o instrumento ficar plano dentro da área indicada, sem descolar nem pressionar em excesso.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Passo 3</span>
+              <h3>Bloqueie luz e não mexa</h3>
+              <p>Evite luz forte entrando pelas bordas, não mexa no mouse e não deixe o sistema entrar em descanso enquanto o software exibe as amostras de teste.</p>
+            </article>
+          </div>
+          <div class="callout-tip">
+            <strong>Dica de estabilização:</strong> deixe o monitor ligado por pelo menos 30 minutos antes de medir para garantir que a temperatura do painel e a retroiluminação estejam estabilizadas.
+          </div>
+        </div>
+
+        <!-- No trecho da seção de Posicionamento -->
+<div class="feature-img-wrap">
+  <img class="feature-img" src="Gemini_Generated_Image_791b645bd65e4ce3.jpeg" alt="Spyder posicionado no centro da tela de um monitor desktop durante o processo de calibração" />
+  <div class="feature-caption">
+    <strong>Exemplo prático:</strong> Spyder posicionado no centro do monitor, plano contra a tela, acompanhando a área de amostragem do software.
+  </div>
+</div>
+    </section>
+
+
+<!-- No trecho da seção de Instrumentos -->
+<div class="feature-block">
+  <div class="feature-img-wrap">
+    <img class="feature-img" src="Gemini_Generated_Image_30c9bc4fa495c4c3.jpeg" alt="Coleção de instrumentos compatíveis: Calibrite Display Pro, Spyder, i1Pro e Colormunki" />
+    <div class="feature-caption">
+      Calibrite/X-Rite Display Pro, Datacolor Spyder, i1Pro spectrophotometer e ColorMunki — instrumentos suportados pelo ArgyllCMS.
+    </div>
+  </div>
+
+
+        <div class="feature-img-wrap">
+    <img class="feature-img" src="Gemini_Generated_Image_30c9bc4fa495c4c3(1).jpeg" alt="Kit Datacolor contendo colorímetro Spyder, ColorChecker para referência e Spyder Cube" />
+    <div class="feature-caption">
+      Kit de referência: colorímetro para calibração de monitor, ColorChecker para controle de captura e Spyder Cube para referência de contraste.
+    </div>
+  </div>
+</div>
+
+      <div class="callout-tip" style="margin-top: 1.25rem;">
+        <strong>Compatibilidade do driver:</strong> No Windows, lembre-se de instalar o driver do ArgyllCMS através do menu <code>Tools → Instrument → Install ArgyllCMS instrument drivers</code> para que o DisplayCAL possa se comunicar diretamente com o hardware.
+      </div>
+    </section>
+
+    <section class="panel" id="amostras">
+      <div class="panel-head">
+        <h2>Amostras de calibração, cartas de referência e cinzas</h2>
+        <span class="meta-note">Clique em qualquer amostra para copiar o valor · Visual ilustrativo em tela</span>
+      </div>
+
+      <p class="amostra-group-title">Primárias, secundárias e pontos de referência</p>
+      <div class="amostra-grid" id="core-amostras"></div>
+
+      <p class="amostra-group-title">Alvos ilustrativos inspirados em cartas de referência</p>
+      <div class="amostra-grid" id="checker-amostras"></div>
+
+      <div class="checker-backdrop gray-band">
+        <p class="amostra-group-title" style="margin-top:0">Cartões de cinza e escala neutra (referência ilustrativa)</p>
+        <div class="amostra-grid" id="gray-amostras"></div>
+      </div>
+
+      <p class="amostra-group-title">Estados de verificação no relatório</p>
+      <div class="amostra-grid">
+        <button class="amostra" type="button" data-hex="#15803d" data-name="OK (dentro da tolerância)">
+          <div class="amostra-chip" style="background-color:#15803d"></div>
+          <div class="amostra-body">
+            <div class="amostra-name">OK</div>
+            <div class="amostra-code">#15803D</div>
+          </div>
+        </button>
+        <button class="amostra" type="button" data-hex="#b45309" data-name="Atenção / pico isolado">
+          <div class="amostra-chip" style="background-color:#b45309"></div>
+          <div class="amostra-body">
+            <div class="amostra-name">Atenção</div>
+            <div class="amostra-code">#B45309</div>
+          </div>
+        </button>
+        <button class="amostra" type="button" data-hex="#b91c1c" data-name="Fora do padrão">
+          <div class="amostra-chip" style="background-color:#b91c1c"></div>
+          <div class="amostra-body">
+            <div class="amostra-name">Fora do padrão</div>
+            <div class="amostra-code">#B91C1C</div>
+          </div>
+        </button>
+      </div>
+
+      <p class="amostra-group-title">Grade de apoio para cartas de teste de cores</p>
+      <div class="amostra-wall" id="amostra-wall" aria-label="Grade de amostras de calibração"></div>
+    </section>
+
+    <section class="panel" id="relatorios">
+      <div class="panel-head">
+        <h2>Relatórios &amp; Métricas</h2>
+        <span class="meta-note">Leitura rápida do <code>report.html</code></span>
+      </div>
+      <ol>
+        <li><strong>Comece pelo Delta E médio</strong> para ter a foto geral da medição.</li>
+        <li><strong>Em seguida, olhe o Delta E máximo</strong> para descobrir se existe algum ponto crítico escondido.</li>
+        <li><strong>Cruze com <code>OK</code> / <code>Fora do padrão</code></strong> para decidir se o monitor está aprovado ou se vale repetir o teste.</li>
+      </ol>
+      <div class="cards-3">
+        <article class="card">
+          <h3>Delta E médio</h3>
+          <p>Resume o conjunto de amostras de calibração avaliadas, mas pode disfarçar um erro grave isolado.</p>
+        </article>
+        <article class="card">
+          <h3>Delta E máximo</h3>
+          <p>Mostra o pior desvio em uma única amostra e indica onde a cor descola mais.</p>
+        </article>
+        <article class="card">
+          <h3>Fora do padrão</h3>
+          <p>Revise aquecimento do monitor, condições de visualização, posicionamento do instrumento ou perfil aplicado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="comparativo">
+      <div class="panel-head">
+        <h2>DisplayCAL antigo (2019) vs. DisplayCAL-py3 (2027)</h2>
+        <span class="meta-note">Evite cair na versão abandonada em 2019</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>DisplayCAL antigo (2019 / Python 2)</th>
+              <th>DisplayCAL-py3 (2027 / versão ativa)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Base de código atualizada
+com novos dispositivos.</td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Suporte ativo da comunidade</td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Interface em Português do Brasil(<code>pt_br.yaml</code>)</td>
+              <td>—</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Relatórios e verificação de cores(<code>report.html</code>)</td>
+              <td>✓</td>
+              <td>✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="glossario">
+      <div class="panel-head">
+        <h2>Glossário de Termos Oficiais</h2>
+        <span class="meta-note">Alinhado ao <code>pt_br.yaml</code></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Termo em português</th>
+              <th>Original em inglês</th>
+              <th>Resumo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Criação de perfil</strong></td>
+              <td><code>Profiling</code></td>
+              <td>Configurações de criação de perfil.</td>
+            </tr>
+            <tr>
+              <td><strong>Calibração</strong></td>
+              <td><code>Calibration</code></td>
+              <td>Ajuste de monitor e curvas 1D LUT / VCGT.</td>
+            </tr>
+            <tr>
+              <td><strong>Caracterização</strong></td>
+              <td><code>Characterization</code></td>
+              <td>amostras (apenas em contadores/espaços apertados).</td>
+            </tr>
+            <tr>
+              <td><strong>Amostra de calibraçãoPatch</strong></td>
+              <td><code>Patch</code></td>
+              <td>Acima da tolerância; pede checagem de aquecimento, condições de visualização, ângulo ou instrumento.</td>
+            </tr><tr>
+              <td><strong>Carta de teste de cores</strong></td>
+              <td><code>Testchart</code></td>
+              <td>Manter nomes de arquivos originais.</td>
+            </tr><tr>
+              <td><strong>Ponto de branco</strong></td>
+              <td><code>Whitepoint</code></td>
+              <td>Manter D65, D50 e coordenadas x, y.</td>
+            </tr><tr>
+              <td><strong>Ponto de preto / Nível de preto</strong></td>
+              <td><code>Blackpoint / Black level</code></td>
+              <td>Correção de matiz do ponto preto.</td>
+            </tr><tr>
+              <td><strong>Colorímetro</strong></td>
+              <td><code>Colorimeter</code></td>
+              <td>Arquivos/avisos de sensores triestímulo e <code>.ccmx</code>.</td>
+            </tr><tr>
+              <td><strong>Espectrofotômetro</strong></td>
+              <td><code>Spectrophotometer / Spectrometer</code></td>
+              <td>Leitura espectral em mídia ou tela.</td>
+            </tr><tr>
+              <td><strong>Instrumento</strong></td>
+              <td><code>Instrument</code></td>
+              <td>Hardware físico de medição (colorímetro/espectrofotômetro).</td>
+            </tr><tr>
+              <td><strong>Gama de cores / A gama</strong></td>
+              <td><code>Gamut (espaço de cor)</code></td>
+              <td>Gama de cores (rótulos/cabeçalhos); fora de gama; mapeamento de gama.</td>
+            </tr><tr>
+              <td><strong>O gama</strong></td>
+              <td><code>Gamma (curva/expoente)</code></td>
+              <td>Gama (com valor numérico, ex.: gama 2,2); curva gama.</td>
+            </tr><tr>
+              <td><strong>Tabela gama da placa de vídeo</strong></td>
+              <td><code>Video card gamma table (VCGT)</code></td>
+              <td>Curvas de calibração (apenas em chaves curtas/erros).</td>
+            </tr><tr>
+              <td><strong>Perfil de ligação de dispositivo</strong></td>
+              <td><code>Device link profile</code></td>
+              <td>Manter 3D LUT quando aplicável.</td>
+            </tr><tr>
+              <td><strong>Intenção de renderização</strong></td>
+              <td><code>Rendering intent</code></td>
+              <td>Perceptual, colorimétrica relativa, colorimétrica absoluta, saturação.</td>
+            </tr><tr>
+              <td><strong>Curva de resposta tonal</strong></td>
+              <td><code>Tone response curve (TRC)</code></td>
+              <td>Curva tonal (apenas por limitação de espaço).</td>
+            </tr><tr>
+              <td><strong>Monitor / Dispositivo de vídeo</strong></td>
+              <td><code>Display</code></td>
+              <td>Monitor (UI cotidiana); dispositivo de vídeo (formal/genérico).</td>
+            </tr><tr>
+              <td><strong>Condições de visualização</strong></td>
+              <td><code>Viewing conditions</code></td>
+              <td>Manter códigos ISO/CIE.</td>
+            </tr><tr>
+              <td><strong>Recorte</strong></td>
+              <td><code>Clipping</code></td>
+              <td>Pode incluir (clipping) na 1ª ocorrência de aviso.</td>
+            </tr><tr>
+              <td><strong>Reflexo parasita</strong></td>
+              <td><code>Flare</code></td>
+              <td>Pode incluir (flare) em relatórios ópticos.</td>
+            </tr><tr>
+              <td><strong>Aquecimento</strong></td>
+              <td><code>Warm-up</code></td>
+              <td>Estabilização de monitor ou instrumento.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Última revisão editorial: <code>2026-12-30</code> · Portal comunitário e não oficial.</span>
+    <span>Estático · Pronto para Cloudflare Pages.</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const coreAmostras = [
+      { name: "Branco D65", hex: "#F4F6F8" },
+      { name: "Cinza 50%", hex: "#767A82" },
+      { name: "Preto referência", hex: "#141619" },
+      { name: "Vermelho primário", hex: "#DC2626" },
+      { name: "Verde primário", hex: "#16A34A" },
+      { name: "Azul primário", hex: "#2563EB" },
+      { name: "Ciano secundário", hex: "#0891B2" },
+      { name: "Magenta secundário", hex: "#C026D3" },
+      { name: "Amarelo secundário", hex: "#EAB308" }
+    ];
+
+    const checkerAmostras = [
+      { name: "Pele escura", hex: "#735244" },
+      { name: "Pele clara", hex: "#C29682" },
+      { name: "Azul céu", hex: "#627A9D" },
+      { name: "Folhagem", hex: "#576C43" },
+      { name: "Azul lavanda", hex: "#8580B1" },
+      { name: "Ciano claro", hex: "#67BDAA" },
+      { name: "Laranja", hex: "#D67E2C" },
+      { name: "Azul ultramar", hex: "#505BA6" }
+    ];
+
+    const grayAmostras = [
+      { name: "Preto alvo", hex: "#16181D" },
+      { name: "Cinza escuro", hex: "#4B5563" },
+      { name: "Cinza 18% (ref.)", hex: "#777777" },
+      { name: "Cinza claro", hex: "#C4C9D2" },
+      { name: "Branco alvo", hex: "#F8FAFC" }
+    ];
+
+    const coreContainer = document.getElementById("core-amostras");
+    const checkerContainer = document.getElementById("checker-amostras");
+    const grayContainer = document.getElementById("gray-amostras");
+    const wallContainer = document.getElementById("amostra-wall");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function notify(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function bindCopy(el, name, hex) {
+      el.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(hex);
+          notify(`Copiado: ${name} (${hex})`);
+        } catch {
+          notify(`${name}: ${hex}`);
+        }
+      });
+    }
+
+    function renderAmostras(items, container) {
+      items.forEach(({ name, hex }) => {
+        const btn = document.createElement("button");
+        btn.className = "amostra";
+        btn.type = "button";
+        btn.innerHTML = `
+          <div class="amostra-chip" style="background-color:${hex}"></div>
+          <div class="amostra-body">
+            <div class="amostra-name">${name}</div>
+            <div class="amostra-code">${hex}</div>
+          </div>
+        `;
+        bindCopy(btn, name, hex);
+        container.appendChild(btn);
+      });
+    }
+
+    renderAmostras(coreAmostras, coreContainer);
+    renderAmostras(checkerAmostras, checkerContainer);
+    renderAmostras(grayAmostras, grayContainer);
+
+    document.querySelectorAll(".amostra[data-hex]").forEach((btn) => {
+      bindCopy(btn, btn.dataset.name, btn.dataset.hex);
+    });
+
+    for (let i = 0; i < 72; i++) {
+      const hue = (i * 37) % 360;
+      const light = i % 9 === 0 ? 94 : (28 + ((i * 11) % 56));
+      const sat = i % 12 === 0 ? 4 : 72;
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "amostra-tile";
+      tile.style.backgroundColor = `hsl(${hue} ${sat}% ${light}%)`;
+      tile.title = `Amostra #${i + 1} · hsl(${hue} ${sat}% ${light}%)`;
+      bindCopy(tile, `Amostra #${i + 1}`, `hsl(${hue} ${sat}% ${light}%)`);
+      wallContainer.appendChild(tile);
+    }
+  </script>
+</body>
+</html>
